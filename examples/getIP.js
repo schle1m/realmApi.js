@@ -1,4 +1,4 @@
-const RealmApi = require("realmApi.js").default
+const RealmApi = require("realmApi.js")
 
 async function main() {
   const realmApi = new RealmApi("./auth")
@@ -12,7 +12,4 @@ async function main() {
   }
 }
 
-main().catch(error => {
-  console.error(error)
-  process.exitCode = 1
-})
+main()

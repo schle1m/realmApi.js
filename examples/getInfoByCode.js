@@ -1,4 +1,4 @@
-const RealmApi = require("realmApi.js").default
+const RealmApi = require("realmApi.js")
 
 async function main() {
   const realmApi = new RealmApi("./auth");
