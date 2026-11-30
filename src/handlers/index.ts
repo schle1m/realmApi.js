@@ -5,6 +5,7 @@ export * from "./deopPlayer";
 export * from "./edit";
 export * from "./editDefaultPermissions";
 export * from "./editPermissions";
+export * from "./getBackups";
 export * from "./getInfo";
 export * from "./getInfoByCode";
 export * from "./getInviteCount";

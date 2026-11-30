@@ -4,6 +4,7 @@ export * from "./api";
 export * from "./banandunban";
 export * from "./edit";
 export * from "./editPermissions";
+export * from "./getBackups";
 export * from "./getInfo";
 export * from "./getInvite";
 export * from "./getIp";
