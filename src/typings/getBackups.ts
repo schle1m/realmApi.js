@@ -16,5 +16,5 @@ export interface Backup {
 }
 export interface getBackupResponse {
     status: number;
-    json: {backups: Backup[]}
+    json: {backups: Backup[]} | {errorCode: number, errorMsg: string} 
 }
