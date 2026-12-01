@@ -18,3 +18,4 @@ export * from "./leaveRealm";
 export * from "./opanddeop";
 export * from "./openandclose";
 export * from "./request";
+export * from "./restoreBackup";

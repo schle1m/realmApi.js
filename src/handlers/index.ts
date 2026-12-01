@@ -21,4 +21,5 @@ export * from "./opPlayer";
 export * from "./open";
 export * from "./realmStoriesOptIn";
 export * from "./rejectInvite";
+export * from "./restoreBackup";
 export * from "./unban";
