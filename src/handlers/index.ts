@@ -2,6 +2,7 @@ export * from "./acceptInvite";
 export * from "./ban";
 export * from "./close";
 export * from "./deopPlayer";
+export * from "./download";
 export * from "./edit";
 export * from "./editDefaultPermissions";
 export * from "./editPermissions";
