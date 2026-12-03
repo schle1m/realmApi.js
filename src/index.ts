@@ -3,6 +3,8 @@ import { init } from "./util/init"
 import type { Client, Handler, Methods, ApiOptions } from "./typings/index.js"
 
 export * from "./typings/index.js"
+export { Realm } from "./struc/realm.js"
+export type { RealmClass } from "./struc/realm.js"
 export {error} from "./util/error"
 
 class RealmApi {
