@@ -1,5 +1,5 @@
-import { Client } from "../typings";
+import { banandunbanresponse, Client, RequestResponse } from "../typings";
 
-export async function ban(client: Client, realmId: number, xuid: string) {
-    return client.request(`/worlds/${realmId}/blocklist/${xuid}`, {method: "POST"});
+export async function ban(client: Client, realmId: number, xuid: string): Promise <RequestResponse<banandunbanresponse>> {
+    return client.request<banandunbanresponse>(`/worlds/${realmId}/blocklist/${xuid}`, {method: "POST"});
 }
