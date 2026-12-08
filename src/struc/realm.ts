@@ -1,13 +1,12 @@
 import { getIp, leaveRealm, close, open, invitePlayer, ban, unban, kick, edit, getInfo, getBackups, restoreBackup, opPlayer, deopPlayer, getRealmInvite } from "../handlers";
 import type { Client, leaveResponse, RequestResponse, openandcloseResponse, GetIpResponse, invitePlayerResponse, banandunbanresponse, kickResponse,
-    editRealmResponse, getInfoResponse, getBackupResponse, restoreBackUpResponse, opandDeopResponse,
-    getInvitesResponse,
-    getRealmInviteResponse} from "../typings";
-import type { baseRealm, RealmFull } from "../typings/Realm";
+    editRealmResponse, getInfoResponse, getBackupResponse, restoreBackUpResponse, opandDeopResponse, getRealmInviteResponse} from "../typings";
+import type { baseRealm, RealmFull, RealmReference } from "../typings/Realm";
 import { assertRequiredOptions } from "../util/requiredOptions.js";
+import { isRealmRef } from "../util/isvalidres.js";
 
 export interface RealmClass {
-    realm: baseRealm | RealmFull;
+    realm: baseRealm | RealmFull | RealmReference;
     getIp(): Promise<RequestResponse<GetIpResponse>>;
     leave(): Promise<leaveResponse>;
     open(): Promise<RequestResponse<openandcloseResponse>>;
@@ -26,13 +25,15 @@ export interface RealmClass {
 }
 
 export class Realm implements RealmClass {
-    realm: baseRealm | RealmFull;
+    realm: baseRealm | RealmFull | RealmReference;
     #client: Client;
     realmId: number;
 
-    constructor(realm: baseRealm | RealmFull, client: Client) {
+    constructor(realm: baseRealm | RealmFull | RealmReference, client: Client) {
         assertRequiredOptions("Realm", [realm, client], 2);
-        assertRequiredOptions("Realm", [realm.id], 1);
+        if (!isRealmRef(realm)) {
+            throw new TypeError("RealmApi.js: Realm requires a valid realm id.");
+        }
         this.realm = realm;
         this.#client = client;
         this.realmId = realm.id;

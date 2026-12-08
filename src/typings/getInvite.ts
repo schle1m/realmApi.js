@@ -11,8 +11,5 @@ export interface RealmInvite {
   inviterUuid: string;
 }
 export interface getInvitesResponse {
-  status: number;
-  json?: {
-    invites: RealmInvite[];
-  };
+  invites: RealmInvite[];
 }

@@ -1,6 +1,4 @@
-import type { baseRealm} from "./Realm";
+import type { baseRealm, RealmFull } from "./Realm";
 
-export interface joinResponse {
-    status: number;
-    realm?: baseRealm
-}
+export type joinResponse = | baseRealm | RealmFull
+    | { errorCode: number; errorMsg: string } | { realm?: baseRealm | RealmFull }

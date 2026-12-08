@@ -1,7 +1,17 @@
 import type { RequestOpts } from "./request"
+import type { RealmClass } from "../struc/realm"
+
 export interface RequestResponse<T> {
   status: number
   json: T | undefined
+}
+
+export interface RealmResponse<T> extends RequestResponse<T> {
+  realm?: RealmClass
+}
+
+export interface RealmListResponse<T> extends RequestResponse<T> {
+  realms?: RealmClass[]
 }
 
 export interface DeviceCode {

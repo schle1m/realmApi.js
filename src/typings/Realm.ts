@@ -29,6 +29,10 @@ export interface RealmSlot {
   [key: string]: unknown;
 }
 
+export interface RealmReference {
+  id: number;
+}
+
 export interface baseRealm {
   id: number;
   ownerUUID: string;

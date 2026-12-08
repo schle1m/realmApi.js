@@ -1,5 +1,13 @@
-import type { Client, joinResponse, RequestResponse } from "../typings/index";
-export async function joinRealm(client: Client, code: string): Promise<RequestResponse<joinResponse>> {
+import type { Client, joinResponse, RealmResponse } from "../typings/index";
+import { Realm } from "../struc/realm.js";
+import { getRealmPayload } from "../util/isvalidres.js";
+
+export async function joinRealm(client: Client, code: string): Promise<RealmResponse<joinResponse>> {
     const cleaned = code?.replace(/https:\/\/realms.gg\//g, '')
-    return await client.request<joinResponse>(`/invites/v1/link/accept/${encodeURIComponent(cleaned)}`, {method: "POST"})
+    const response = await client.request<joinResponse>(`/invites/v1/link/accept/${encodeURIComponent(cleaned)}`, {method: "POST"})
+    const realm = getRealmPayload(response.json)
+    if (realm) {
+        return { ...response, realm: new Realm(realm, client) }
+    }
+    return response
 }
