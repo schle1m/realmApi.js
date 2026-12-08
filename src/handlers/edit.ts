@@ -2,7 +2,7 @@ import type { Client } from "../typings";
 import type { RequestResponse } from "../typings";
 import type { editRealmRequest, editRealmResponse } from "../typings/edit";
 
-export async function edit( client: Client, realmId: number, name?: string, description?: string ): Promise<RequestResponse<editRealmResponse>> {
+export async function edit( client: Client, realmId: number, name: string | undefined = undefined, description: string | undefined = undefined ): Promise<RequestResponse<editRealmResponse>> {
     const body: editRealmRequest = {}
     if (name !== undefined) body.name = name
     if (description !== undefined) body.description = description

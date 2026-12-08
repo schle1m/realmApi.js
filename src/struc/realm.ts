@@ -1,6 +1,10 @@
-import { getIp, leaveRealm, close, open, invitePlayer, ban, unban, kick, edit, getInfo } from "../handlers";
-import type { Client, leaveResponse, RequestResponse, openandcloseResponse, GetIpResponse, invitePlayerResponse, banandunbanresponse, kickResponse, editRealmResponse, getInfoResponse} from "../typings";
+import { getIp, leaveRealm, close, open, invitePlayer, ban, unban, kick, edit, getInfo, getBackups, restoreBackup, opPlayer, deopPlayer, getRealmInvite } from "../handlers";
+import type { Client, leaveResponse, RequestResponse, openandcloseResponse, GetIpResponse, invitePlayerResponse, banandunbanresponse, kickResponse,
+    editRealmResponse, getInfoResponse, getBackupResponse, restoreBackUpResponse, opandDeopResponse,
+    getInvitesResponse,
+    getRealmInviteResponse} from "../typings";
 import type { baseRealm, RealmFull } from "../typings/Realm";
+import { assertRequiredOptions } from "../util/requiredOptions.js";
 
 export interface RealmClass {
     realm: baseRealm | RealmFull;
@@ -14,6 +18,11 @@ export interface RealmClass {
     kick(xuid: string): Promise <RequestResponse<kickResponse>>
     edit(name?: string, description?: string): Promise <RequestResponse<editRealmResponse>>
     getInfo(): Promise <getInfoResponse>
+    getBackups(): Promise <RequestResponse<getBackupResponse>>
+    restoreBackup(backupId: string): Promise <RequestResponse<restoreBackUpResponse>>
+    opPlayer(xuid: string): Promise <RequestResponse<opandDeopResponse>>
+    deopPlayer(xuid: string): Promise <RequestResponse<opandDeopResponse>>
+    getInvite(): Promise <RequestResponse<getRealmInviteResponse>>
 }
 
 export class Realm implements RealmClass {
@@ -22,9 +31,27 @@ export class Realm implements RealmClass {
     realmId: number;
 
     constructor(realm: baseRealm | RealmFull, client: Client) {
+        assertRequiredOptions("Realm", [realm, client], 2);
+        assertRequiredOptions("Realm", [realm.id], 1);
         this.realm = realm;
-        this.#client = client
-        this.realmId = realm.id
+        this.#client = client;
+        this.realmId = realm.id;
+
+        const prototype = Object.getPrototypeOf(this) as Record<string, unknown>;
+        for (const name of Object.getOwnPropertyNames(prototype)) {
+            if (name === "constructor") continue;
+            const method = prototype[name];
+            if (typeof method !== "function") continue;
+
+            Object.defineProperty(this, name, {
+                configurable: true,
+                writable: true,
+                value: (...args: unknown[]) => {
+                    assertRequiredOptions(name, args, method.length);
+                    return method.apply(this, args);
+                }
+            });
+        }
     }
     async getIp(): Promise<RequestResponse<GetIpResponse>> {
         return getIp(this.#client, this.realmId)
@@ -50,10 +77,26 @@ export class Realm implements RealmClass {
     async kick(xuid: string): Promise <RequestResponse<kickResponse>> {
         return kick(this.#client, this.realmId, xuid)
     }
-    async edit(name?: string, description?: string): Promise<RequestResponse<editRealmResponse>> {
+    async edit(name: string | undefined = undefined, description: string | undefined = undefined): Promise<RequestResponse<editRealmResponse>> {
         return edit(this.#client, this.realmId, name, description)
     }
     async getInfo(): Promise <getInfoResponse> {
         return getInfo(this.#client, this.realmId)
     }
+    async getBackups(): Promise <RequestResponse<getBackupResponse>> {
+        return getBackups(this.#client, this.realmId)
+    }
+    async restoreBackup(backupId: string): Promise <RequestResponse<restoreBackUpResponse>> {
+        return restoreBackup(this.#client, this.realmId, backupId)
+    }
+    async opPlayer(xuid: string): Promise <RequestResponse<opandDeopResponse> > {
+        return opPlayer(this.#client, this.realmId, xuid)
+    }
+    async deopPlayer(xuid: string): Promise <RequestResponse<opandDeopResponse>> {
+        return deopPlayer(this.#client, this.realmId, xuid);
+    }
+    async getInvite(): Promise <RequestResponse<getRealmInviteResponse>>{
+        return getRealmInvite(this.#client, this.realmId);
+    }
+
 }

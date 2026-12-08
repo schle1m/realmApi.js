@@ -6,6 +6,4 @@ export interface AcceptInviteResponse {
     status: number;
     json?: json
 }
-export interface RejectInviteResponse extends AcceptInviteResponse {
-    
-}
+export interface RejectInviteResponse extends AcceptInviteResponse {}

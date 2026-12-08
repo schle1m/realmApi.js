@@ -5,7 +5,7 @@ async function main() {
   const res = await realmApi.getInfo(36017594)
   console.log(res)
   const realm = res.realm;
-  const ip = await realm.getIp()
+  const ip = await realm.ban()
   console.log(ip)
 }
 main()
