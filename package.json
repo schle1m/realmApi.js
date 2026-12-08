@@ -1,7 +1,14 @@
 {
-    "name": "realmApi.js",
+    "name": "realmapi.js",
+    "version": "1.0.0",
     "description": "a simple realmapi wrapper using prismarine auth to interact with Minecraft Bedrock realms Api and fetch / post Data from / to it",
     "author": "schle1m",
+    "license": "ISC",
+    "type": "commonjs",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "keywords": ["Realms", "Bedrock Realm Api", "Bedrock Realms", "realmapi"],
+    "repository": {"type": "git", "url": "https://github.com/schle1m/realmapi.js.git"},
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",

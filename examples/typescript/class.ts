@@ -1,4 +1,4 @@
-import RealmApi from "realmApi.js"
+import RealmApi from "realmapi.js"
 
 let testRealmId = 1989031
 let realmApi = new RealmApi("/auth")
