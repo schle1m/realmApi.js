@@ -1,6 +1,6 @@
 {
     "name": "realmapi.js",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "a simple realmapi wrapper using prismarine auth to interact with Minecraft Bedrock realms Api and fetch / post Data from / to it",
     "author": "schle1m",
     "license": "ISC",
